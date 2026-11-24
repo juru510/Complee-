@@ -16,6 +16,8 @@
       --accent-blue: #0071e3;
       --accent-blue-hover: #0077ed;
       --accent-green: #2e7d32;
+      --accent-purple: #6e40c9;
+      --accent-orange: #c25900;
       
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
@@ -55,13 +57,13 @@
     }
 
     /* ==========================================================================
-       TOP NAVIGATION
+       USER-FRIENDLY PHASE-GROUPED TOP NAVIGATION
        ========================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 999;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border-light);
@@ -70,7 +72,7 @@
     .nav-container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0.8rem 1.5rem;
+      padding: 0.75rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -84,37 +86,141 @@
       text-decoration: none;
       letter-spacing: -0.03em;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    nav ul {
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(0, 113, 227, 0.1);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-groups {
       display: flex;
       flex-wrap: wrap;
       list-style: none;
-      gap: 0.95rem;
+      gap: 0.5rem;
       align-items: center;
       justify-content: flex-end;
     }
 
-    nav a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
+    .nav-group {
+      position: relative;
     }
 
-    nav a:hover {
+    .nav-group-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-group:hover .nav-group-btn,
+    .nav-group-btn:focus {
+      background: var(--bg-section);
       color: var(--text-primary);
     }
 
-    .nav-cta {
-      background-color: var(--accent-blue);
-      color: #ffffff;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      font-weight: 700;
+    .nav-group-btn.highlight {
+      color: var(--accent-blue);
+      background: rgba(0, 113, 227, 0.08);
+    }
+
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.35rem);
+      min-width: 215px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+      padding: 0.45rem;
+      z-index: 1000;
+    }
+
+    .nav-group:hover .nav-dropdown,
+    .nav-group:focus-within .nav-dropdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .nav-dropdown a {
+      color: var(--text-primary);
       text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.12s ease;
+    }
+
+    .nav-dropdown a:hover {
+      background: var(--bg-section);
+      color: var(--accent-blue);
+    }
+
+    .nav-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nav-new-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-blue);
+      padding: 0.1rem 0.42rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Quick-Jump Strip for Week 12 Grading Rubrics */
+    .quick-jump-bar {
+      max-width: var(--max-width);
+      margin: 1.2rem auto 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .jump-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-section);
+      border: 1px solid var(--border-subtle);
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
     }
 
     /* ==========================================================================
@@ -123,7 +229,7 @@
     .hero {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 4.5rem 1.5rem 2.5rem 1.5rem;
+      padding: 3.8rem 1.5rem 2rem 1.5rem;
       text-align: center;
     }
 
@@ -147,14 +253,13 @@
     }
 
     .hero-subtitle {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 400;
       color: var(--text-secondary);
       max-width: 660px;
       margin: 0 auto;
     }
 
-    /* Hardware Figure Showcase Card (Hero Render 4) */
     .hero-showcase {
       max-width: var(--max-width);
       margin: 2rem auto 4rem auto;
@@ -206,6 +311,7 @@
       border-radius: var(--radius-xl);
       padding: 2.8rem;
       border: 1px solid var(--border-subtle);
+      scroll-margin-top: 4.5rem;
     }
 
     .section-eyebrow {
@@ -734,7 +840,144 @@
     }
 
     /* ==========================================================================
-       10: PROTOTYPING PROCESS & RENDER GALLERY
+       10: BUSINESS MODEL CANVAS (WEEK 12 DELIVERABLE)
+       ========================================================================== */
+    .bmc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .bmc-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .bmc-card.featured {
+      border-top: 4px solid var(--accent-blue);
+    }
+
+    .bmc-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+    }
+
+    .bmc-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bmc-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .bmc-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .bmc-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+
+    /* ==========================================================================
+       11: COMPETITOR–COMPLEMENTORS MAP (WEEK 12 DELIVERABLE)
+       ========================================================================== */
+    .eco-map-container {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .eco-hub {
+      background: linear-gradient(135deg, #1d1d1f, #2c2c2e);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.6rem;
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 1.6rem auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eco-hub h3 {
+      color: #ffffff;
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .eco-hub p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .eco-quadrants {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .eco-quad {
+      background: var(--bg-section);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .eco-quad-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.6rem;
+    }
+
+    .eco-quad-badge.direct { background: rgba(211, 47, 47, 0.1); color: #c62828; }
+    .eco-quad-badge.indirect { background: rgba(194, 89, 0, 0.12); color: var(--accent-orange); }
+    .eco-quad-badge.hw-comp { background: rgba(0, 113, 227, 0.1); color: var(--accent-blue); }
+    .eco-quad-badge.dig-comp { background: rgba(46, 125, 50, 0.1); color: var(--accent-green); }
+
+    .eco-quad h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .eco-quad ul {
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .eco-quad li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       12: PROTOTYPING PROCESS, FEEDBACK & RENDER GALLERY
        ========================================================================== */
     .proto-steps-grid {
       display: grid;
@@ -825,6 +1068,11 @@
       transform: translateY(-3px);
       box-shadow: var(--shadow-card);
       border-color: rgba(0, 113, 227, 0.25);
+    }
+
+    .render-card.physical-highlight {
+      border: 1.5px solid rgba(46, 125, 50, 0.35);
+      background: rgba(46, 125, 50, 0.03);
     }
 
     .render-card img {
@@ -926,8 +1174,34 @@
     }
 
     /* ==========================================================================
-       11: MASTER PROJECT PLAN (MILESTONES, WBS, GANTT & RACI)
+       13: MASTER PROJECT PLAN (WEEKS 10–14 + ACTUAL DATES & % COMPLETION)
        ========================================================================== */
+    .coming-week-banner {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.8rem;
+      border-left: 4px solid var(--accent-blue);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .coming-week-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .task-chip {
+      background: var(--bg-section);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
     .milestone-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1075,23 +1349,57 @@
     .plan-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       text-align: left;
     }
 
     .plan-table th {
       color: var(--text-secondary);
       font-weight: 700;
-      padding: 0.8rem 1rem;
+      padding: 0.8rem 0.75rem;
       border-bottom: 1px solid var(--border-light);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .plan-table td {
-      padding: 1rem;
+      padding: 0.85rem 0.75rem;
       border-bottom: 1px solid var(--border-subtle);
       color: var(--text-primary);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 90px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #e5e5ea;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      border-radius: var(--radius-pill);
+    }
+
+    .progress-fill.done {
+      background: #2e7d32;
+    }
+
+    .progress-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 32px;
+      text-align: right;
     }
 
     .status-pill {
@@ -1100,6 +1408,7 @@
       border-radius: var(--radius-pill);
       font-size: 0.72rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .status-pill.done { background: rgba(46, 125, 50, 0.1); color: #2e7d32; }
@@ -1116,7 +1425,7 @@
     }
 
     @media (max-width: 860px) {
-      .laddering-grid, .vpc-grid { grid-template-columns: 1fr; }
+      .laddering-grid, .vpc-grid, .bmc-grid, .bmc-bottom-grid, .eco-quadrants { grid-template-columns: 1fr; }
       .fit-matrix-row { grid-template-columns: 1fr; text-align: left; }
       .fit-arrow { width: fit-content; }
     }
@@ -1126,42 +1435,77 @@
       .persona-profile { border-right: none; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem; }
       .stat-hero-card { flex-direction: column; text-align: center; gap: 1rem; }
       .scope-grid { grid-template-columns: 1fr; }
-      nav ul { gap: 0.75rem; }
       .apple-section { padding: 1.8rem; }
+      .nav-dropdown { left: 0; right: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Glassmorphic Apple Navigation Bar -->
+  <!-- User-Friendly Phase-Grouped Navigation Bar -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand-logo">Complee</a>
-      <nav>
-        <ul>
-          <li><a href="#topic">Topic</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#hmw">HMW</a></li>
-          <li><a href="#persona">Persona</a></li>
-          <li><a href="#laddering">Laddering</a></li>
-          <li><a href="#matrix">Matrix</a></li>
-          <li><a href="#presentation">Slides</a></li>
-          <li><a href="#vpc">VPC</a></li>
-          <li><a href="#prototyping">Prototype</a></li>
-          <li><a href="#plan">Plan</a></li>
-        </ul>
-      </nav>
+      <a href="#" class="brand-logo">Complee <span class="brand-tag">Wk12</span></a>
+      <ul class="nav-groups">
+        <!-- Group 1: Discovery -->
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button">01 Discovery ▾</button>
+          <div class="nav-dropdown">
+            <a href="#topic">Project Topic <span class="nav-num">01</span></a>
+            <a href="#team">Team Members <span class="nav-num">02</span></a>
+            <a href="#problem">Problem &amp; Scope <span class="nav-num">03</span></a>
+            <a href="#hmw">"How Might We...?" <span class="nav-num">04</span></a>
+          </div>
+        </li>
+
+        <!-- Group 2: Synthesis -->
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button">02 Synthesis ▾</button>
+          <div class="nav-dropdown">
+            <a href="#persona">User Persona <span class="nav-num">05</span></a>
+            <a href="#laddering">Abstract Laddering <span class="nav-num">06</span></a>
+            <a href="#matrix">Creative Matrix <span class="nav-num">07</span></a>
+            <a href="#presentation">Wk9 Slides <span class="nav-num">08</span></a>
+          </div>
+        </li>
+
+        <!-- Group 3: Value & Business -->
+        <li class="nav-group">
+          <button class="nav-group-btn highlight" type="button">03 Value &amp; Business ▾</button>
+          <div class="nav-dropdown">
+            <a href="#vpc">Value Proposition Canvas <span class="nav-num">09</span></a>
+            <a href="#business-model">Business Model <span class="nav-new-badge">WK12</span></a>
+            <a href="#ecosystem">Competitor–Complementors <span class="nav-new-badge">WK12</span></a>
+          </div>
+        </li>
+
+        <!-- Group 4: Build & Plan -->
+        <li class="nav-group">
+          <button class="nav-group-btn highlight" type="button">04 Build &amp; Plan ▾</button>
+          <div class="nav-dropdown">
+            <a href="#prototyping">Prototyping &amp; Feedback <span class="nav-new-badge">WK12</span></a>
+            <a href="#plan">Updated Project Plan <span class="nav-new-badge">WK12</span></a>
+          </div>
+        </li>
+      </ul>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <span class="hero-eyebrow">#Complee</span>
+    <span class="hero-eyebrow">#Complee • DES INV 15</span>
     <h1>Kitchen clean-up.<br>Re-imagined.</h1>
     <p class="hero-subtitle">
       Studying post-cooking time constraints and clean-up friction to help households sustain healthy home-cooking habits.
     </p>
+
+    <!-- Direct Quick-Jump Pills for Reviewers -->
+    <div class="quick-jump-bar" aria-label="Quick section navigation">
+      <a href="#business-model" class="jump-pill">10. Business Model</a>
+      <a href="#ecosystem" class="jump-pill">11. Competitor–Complementors Map</a>
+      <a href="#prototyping" class="jump-pill">12. Prototyping &amp; Physical Build</a>
+      <a href="#plan" class="jump-pill">13. Updated Wk12 Project Plan</a>
+    </div>
   </section>
 
   <!-- Flagship Landing Page Hardware Showcase (Render 4) -->
@@ -1500,7 +1844,7 @@
 
         <!-- Two-Sided Canvas Architecture -->
         <div class="vpc-grid">
-          <!-- Left Side: Value Proposition (Exact Sticky Notes + Importance Ranking) -->
+          <!-- Left Side: Value Proposition -->
           <div class="bento-card vpc-column">
             <span class="vpc-header-badge vp">Value Proposition • Complee Station</span>
             <h3>Products, Pain Relievers & Gain Creators</h3>
@@ -1595,181 +1939,424 @@
       </div>
     </section>
 
-    <!-- 10: PROTOTYPING PROCESS & CAD RENDERS -->
+    <!-- 10: BUSINESS MODEL CANVAS (WEEK 12 DELIVERABLE) -->
+    <section class="apple-section" id="business-model">
+      <span class="section-eyebrow">10 / Commercial Viability (Wk12 Update)</span>
+      <h2>Business Model</h2>
+
+      <!-- 9-Block Business Model Canvas -->
+      <div class="bmc-grid">
+        <!-- 1. Customer Segments -->
+        <div class="bmc-card">
+          <span class="bmc-tag">01 • Customer Segments</span>
+          <h4>Who We Serve</h4>
+          <ul>
+            <li><strong>Busy Young Professionals &amp; Students:</strong> Apartment dwellers (like Olivia Wanderbilt, 28) seeking affordable, healthy home meals without post-cooking cleanup burnout.</li>
+            <li><strong>Shared-Kitchen Roommates:</strong> Cooks needing a portable, hygienic prep board that prevents shared countertop friction.</li>
+            <li><strong>Weekly Meal-Preppers:</strong> Home cooks batching multi-ingredient recipes into oven/microwave-ready containers.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Value Propositions -->
+        <div class="bmc-card featured">
+          <span class="bmc-tag">02 • Value Propositions</span>
+          <h4>Core Customer Value</h4>
+          <ul>
+            <li><strong>Zero-Mess Prep &amp; Cleanup:</strong> Elevated cutting station with snap-on magnetic/sliding side waste trays—sweep scraps in one motion and dump.</li>
+            <li><strong>All-in-One Cook-Safe Workflow:</strong> Integrated knife holder + modular containers safe for fridge storage, microwave, and oven.</li>
+            <li><strong>Hygienic &amp; Portable:</strong> Detachable board fits standard apartment sinks and eliminates sticky countertop seams.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Channels -->
+        <div class="bmc-card">
+          <span class="bmc-tag">03 • Channels</span>
+          <h4>How We Reach &amp; Deliver</h4>
+          <ul>
+            <li><strong>Direct-to-Consumer (D2C) Storefront:</strong> Primary sales via <em>complee.kitchen</em> with interactive bundle configurator.</li>
+            <li><strong>Short-Form Social Video:</strong> Side-by-side "clean vs. messy prep" demos on TikTok, Instagram Reels &amp; YouTube Shorts.</li>
+            <li><strong>Retail &amp; Housing Pilots:</strong> Specialty kitchenware boutiques and furnished student/co-living apartment welcome kits.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Customer Relationships -->
+        <div class="bmc-card">
+          <span class="bmc-tag">04 • Customer Relationships</span>
+          <h4>Retention &amp; Community</h4>
+          <ul>
+            <li><strong>Modular Ecosystem Lock-In:</strong> Standardized container bays encourage repeat purchases of extra prep bins and replacement trays.</li>
+            <li><strong>Guided Prep Content:</strong> QR-linked "15-Minute One-Board Meals" onboarding cards showing fast prep-to-cleanup workflows.</li>
+            <li><strong>Warranty &amp; Co-Design Loop:</strong> 2-year hardware warranty and user feedback surveys for future accessory attachments.</li>
+          </ul>
+        </div>
+
+        <!-- 5. Key Activities -->
+        <div class="bmc-card">
+          <span class="bmc-tag">05 • Key Activities</span>
+          <h4>Critical Operations</h4>
+          <ul>
+            <li><strong>Hardware Engineering &amp; DFM:</strong> Refining tolerances on laser-cut/CNC wood decks, magnetic rails, and food-grade polymer bins.</li>
+            <li><strong>Supply Chain &amp; QA:</strong> Ensuring BPA-free, dishwasher-safe, and oven-safe material certifications.</li>
+            <li><strong>D2C Content &amp; Conversion Marketing:</strong> Producing high-clarity visual demos demonstrating post-cooking time savings.</li>
+          </ul>
+        </div>
+
+        <!-- 6. Key Resources -->
+        <div class="bmc-card">
+          <span class="bmc-tag">06 • Key Resources</span>
+          <h4>Core Assets</h4>
+          <ul>
+            <li><strong>Proprietary CAD &amp; Modular Architecture:</strong> Elevated deck + magnetic side-tray docking geometry.</li>
+            <li><strong>Tooling &amp; Manufacturing Partners:</strong> Injection molds for modular containers and CNC wood/bamboo finishing lines.</li>
+            <li><strong>Cross-Functional Founding Team:</strong> Mechanical engineering, IEOR layout, and cognitive science UX design.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Key Partnerships, Cost Structure & Revenue Streams -->
+      <div class="bmc-bottom-grid">
+        <!-- 7 & 8. Key Partnerships + Cost Structure -->
+        <div class="bmc-card">
+          <span class="bmc-tag">07 &amp; 08 • Partnerships &amp; Cost Structure</span>
+          <h4>Key Partners &amp; Unit Costs</h4>
+          <ul>
+            <li><strong>Key Partners:</strong> FSC-certified birch/bamboo suppliers, food-grade polymer injection molders, neodymium magnet &amp; silicone gasket vendors, and 3PL fulfillment centers.</li>
+            <li><strong>Target Unit COGS (~$26/unit at scale):</strong> CNC hardwood deck &amp; board ($11), 3 modular containers + 2 magnetic waste trays ($8), knife insert, magnets &amp; non-slip feet ($3), flat-pack eco packaging ($4).</li>
+            <li><strong>Fixed &amp; Growth Costs:</strong> Initial injection-molding tooling, food-contact compliance testing, and D2C performance marketing.</li>
+          </ul>
+        </div>
+
+        <!-- 9. Revenue Streams -->
+        <div class="bmc-card featured">
+          <span class="bmc-tag">09 • Revenue Streams</span>
+          <h4>Pricing &amp; Monetization</h4>
+          <ul>
+            <li><strong>Complee Core Station ($89 MSRP):</strong> Elevated birch/bamboo base, detachable cutting board, 2 side waste trays, 3 cook-safe prep containers, and integrated knife holder (~70% gross margin).</li>
+            <li><strong>Modular Expansion Packs ($24–$32):</strong> Extra stackable oven/microwave-safe Tupperware sets, color-coded allergen cutting boards, and replacement waste trays.</li>
+            <li><strong>B2B Co-Living &amp; Campus Bundles:</strong> Volume wholesale pricing ($58/unit) for micro-unit apartments and student housing developers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11: COMPETITOR–COMPLEMENTORS MAP (WEEK 12 DELIVERABLE) -->
+    <section class="apple-section" id="ecosystem">
+      <span class="section-eyebrow">11 / Market Landscape (Wk12 Update)</span>
+      <h2>Competitor–Complementors Map</h2>
+
+      <!-- Visual 4-Quadrant Ecosystem Map Centered on Complee -->
+      <div class="eco-map-container">
+        <div class="eco-hub">
+          <h3>COMPLEE ECOSYSTEM POSITION</h3>
+          <p>Elevated Countertop Prep Station • Magnetic Side Waste Trays • Oven/Microwave-Safe Bins • Integrated Knife Slot ($89 Target)</p>
+        </div>
+
+        <div class="eco-quadrants">
+          <!-- Quadrant 1: Direct Competitors -->
+          <div class="eco-quad">
+            <span class="eco-quad-badge direct">Direct Competitors</span>
+            <h4>Modular &amp; Bin-Integrated Cutting Boards</h4>
+            <ul>
+              <li><strong>Frankfurter Brett ($350–$600+):</strong> Pro-grade workbench with pull-out steel brackets and gastronorm pans. <em>Gap:</em> Prohibitive luxury price and bulky restaurant footprint.</li>
+              <li><strong>TidyBoard / CupBoard Pro ($75–$120):</strong> Bamboo boards with collapsible silicone bins or over-the-sink trays. <em>Gap:</em> Requires sink overhang or awkward lip overhangs; lacks knife storage and oven-safe prep ware.</li>
+              <li><strong>Joseph Joseph Cut&amp;Carve / Nest ($35–$65):</strong> Angled drainage boards and nested plastic sets. <em>Gap:</em> No dedicated side scrap-trapping trays or elevated countertop organization.</li>
+            </ul>
+          </div>
+
+          <!-- Quadrant 2: Indirect Competitors -->
+          <div class="eco-quad">
+            <span class="eco-quad-badge indirect">Indirect Competitors (Substitutes)</span>
+            <h4>Alternative Meal &amp; Cleanup Behaviors</h4>
+            <ul>
+              <li><strong>Takeout &amp; Delivery Apps (DoorDash, Uber Eats):</strong> Zero cleanup effort, but 2–3× higher cost per meal and lower nutritional quality.</li>
+              <li><strong>Pre-Prepped Meal Kits (HelloFresh, Factor):</strong> Reduce prep chopping, but generate heavy packaging waste and ongoing weekly subscription costs.</li>
+              <li><strong>Standard Flat Cutting Board + Mixing Bowls:</strong> Low upfront cost, but creates countertop clutter, crumb spills in seams, and multi-dish sink pileups.</li>
+            </ul>
+          </div>
+
+          <!-- Quadrant 3: Hardware & Kitchen Complementors -->
+          <div class="eco-quad">
+            <span class="eco-quad-badge hw-comp">Hardware Complementors</span>
+            <h4>Products That Enhance Complee's Value</h4>
+            <ul>
+              <li><strong>Chef's Knives &amp; Sharpeners (Victorinox, Wüsthof):</strong> Slide directly into Complee's built-in knife slot for safe, clutter-free access.</li>
+              <li><strong>Countertop Compost Bins &amp; Liners (Lomi, Simplehuman):</strong> Pair directly with Complee's detachable side waste trays for one-motion organic scrap dumping.</li>
+              <li><strong>Ovens, Microwaves &amp; Refrigerators:</strong> Complee's modular Tupperware transitions seamlessly from prep bay → fridge → oven/microwave without dirtying extra cookware.</li>
+            </ul>
+          </div>
+
+          <!-- Quadrant 4: Digital & Habit Complementors -->
+          <div class="eco-quad">
+            <span class="eco-quad-badge dig-comp">Digital &amp; Service Complementors</span>
+            <h4>Services Driving Home-Cooking Adoption</h4>
+            <ul>
+              <li><strong>Meal-Planning &amp; Recipe Apps (Mealime, NYT Cooking, Paprika):</strong> Structured multi-ingredient recipes benefit directly from Complee's categorized prep containers.</li>
+              <li><strong>Grocery &amp; Produce Delivery (Instacart, Imperfect Foods):</strong> Brings fresh ingredients home that users can immediately batch-prep into Complee's modular bins.</li>
+              <li><strong>Short-Form Cooking Creators (TikTok / Reels):</strong> Visual "mise en place" creators showcase Complee as an aesthetic, tidy countertop centerpiece.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitive Differentiation Matrix -->
+      <div class="bento-card table-responsive" style="padding: 1.2rem;">
+        <h3 style="margin-bottom: 0.8rem;">Competitive Positioning Comparison</h3>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Solution</th>
+              <th>Price Tier</th>
+              <th>Countertop Elevation</th>
+              <th>Side Scrap Trays</th>
+              <th>Oven/Microwave Bins</th>
+              <th>Built-In Knife Slot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(0, 113, 227, 0.04);">
+              <td><strong>Complee (Ours)</strong></td>
+              <td><strong>~$89</strong></td>
+              <td><strong>Yes (Stable Deck)</strong></td>
+              <td><strong>Yes (Magnetic/Slide)</strong></td>
+              <td><strong>Yes (All-in-One)</strong></td>
+              <td><strong>Yes</strong></td>
+            </tr>
+            <tr>
+              <td>Frankfurter Brett</td>
+              <td>$350–$600+</td>
+              <td>Bracket Rail</td>
+              <td>Hanging Pans</td>
+              <td>Metal Pans Only</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>TidyBoard / Over-Sink Boards</td>
+              <td>$75–$110</td>
+              <td>Requires Sink Edge</td>
+              <td>Collapsible Bin</td>
+              <td>No (Plastic/Silicone)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Standard Cutting Board + Bowls</td>
+              <td>$25–$45</td>
+              <td>No (Flat)</td>
+              <td>No</td>
+              <td>Separate Dishes</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12: PROTOTYPING PROCESS, FEEDBACK & CAD RENDERS -->
     <section class="apple-section" id="prototyping">
-      <span class="section-eyebrow">10 / Engineering & Iteration</span>
+      <span class="section-eyebrow">12 / Engineering, Testing & Physical Build (Wk12 Update)</span>
       <h2>Prototyping Process</h2>
 
       <!-- 4-Stage Iterative Process Cards -->
       <div class="proto-steps-grid">
         <div class="proto-step-card">
           <span class="proto-step-num">STAGE 01</span>
-          <h4>Dimensional & Ergonomic Mockup</h4>
-          <p>Validated elevated countertop footprint, knife slot ergonomics, and side tray reach angles using orthographic sketches and physical cardboard mockups.</p>
+          <h4>Dimensional &amp; Low-Fi Mockup</h4>
+          <p>Completed Nov 6: Validated elevated countertop footprint, knife slot ergonomics, and side tray reach angles using orthographic sketches and cardboard mockups.</p>
         </div>
 
         <div class="proto-step-card">
           <span class="proto-step-num">STAGE 02</span>
-          <h4>Parametric 3D CAD & Renders</h4>
-          <p>Modeled the elevated station, magnetic waste tray docking rails, integrated knife holder, and modular cook-safe container bays in 3D CAD.</p>
+          <h4>Parametric 3D CAD &amp; Renders</h4>
+          <p>Modeled the elevated station, compartmentalized lower storage bays, magnetic/sliding waste tray rails, and integrated knife slot in 3D CAD.</p>
         </div>
 
         <div class="proto-step-card">
           <span class="proto-step-num">STAGE 03</span>
-          <h4>Makerspace Fabrication</h4>
-          <p>Laser-cut wood/acrylic structural decks paired with 3D-printed modular brackets, magnetic tray mounts, and removable waste/prep containers.</p>
+          <h4>Makerspace Physical Build</h4>
+          <p>Laser-cut birch plywood outer housing engraved with <em>COMPLEE</em>, flush wooden prep deck, and 3D-printed grey modular side trays for physical testing.</p>
         </div>
 
         <div class="proto-step-card">
           <span class="proto-step-num">STAGE 04</span>
-          <h4>Usability & Washability Testing</h4>
-          <p>Tested magnetic tray detachment speed, cutting stability on the elevated deck, and portability for sink washing in shared apartment kitchens.</p>
+          <h4>Testing &amp; Showcase Iteration</h4>
+          <p>Evaluated tray slide/detachment ergonomics, board stability, and sink washability from in-class concept testing and showcase feedback.</p>
         </div>
       </div>
 
-      <!-- Scalable Render Showcase Grid (Click any render for fullscreen gallery) -->
+      <!-- Feedback from Project Discussion, Concept Testing & Showcase (Wk12 Requirement) -->
+      <div class="bento-card" style="margin-bottom: 1.5rem;">
+        <h3 style="margin-bottom: 0.9rem;">Discussion &amp; Showcase Feedback → Prototype Improvements</h3>
+        <div class="scope-grid">
+          <div class="scope-card" style="border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
+            <h4 style="color: var(--accent-blue);">Project Discussion &amp; Concept Testing Feedback</h4>
+            <ul>
+              <li><strong>Feedback (Nov 10 Class Critique):</strong> Teaching team &amp; testers noted that loose side bins could shift during vigorous chopping and emphasized ensuring the board itself detaches easily for sink washing without wetting the wood housing.</li>
+              <li><strong>Corresponding Improvement:</strong> Engineered recessed side channels and magnetic alignment guides into the laser-cut birch base so the 3D-printed trays lock flush while cooking, and separated the top cutting surface as a removable lift-off lid.</li>
+            </ul>
+          </div>
+          <div class="scope-card in">
+            <h4>Showcase &amp; Physical Prototype Observations</h4>
+            <ul>
+              <li><strong>What Validated Well:</strong> Laser-engraved birch housing gives a warm, countertop-worthy aesthetic; side trays slide out smoothly on both ends for bilateral scrap sweeping and ingredient staging.</li>
+              <li><strong>Next Refinement Pass (For Nov 30 Final):</strong> Apply food-safe waterproof mineral oil/beeswax finish to wood surfaces, tighten corner tolerances, and finalize heat-safe container inserts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scalable Render & Physical Prototype Showcase Grid -->
       <div class="render-gallery-box">
         <div class="render-gallery-header">
           <div>
-            <h3>3D CAD Renders & Initial Concept Sketches</h3>
+            <h3>Physical Prototype Views, 3D CAD Renders &amp; Concept Sketches</h3>
             <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.2rem;">
-              Multi-angle hardware renders and early orthographic sketches exploring station elevation, magnetic side trays, modular containers, and knife storage.
+              Includes physical laser-cut &amp; 3D-printed prototype builds, internal compartment CAD views, multi-angle renders, and early orthographic sketches.
             </p>
           </div>
           <span class="render-hint">Click any image to inspect fullscreen</span>
         </div>
 
         <div class="render-grid" id="renderGrid">
+          <!-- Physical Prototype View 1 (From Wk12 Update PDF Page 2) -->
+          <div class="render-card physical-highlight" onclick="openLightbox(0)">
+            <img src="assets/proto_physical1.png" alt="Physical Complee Birch and 3D-Printed Prototype Front-Angle View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 01</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">Save Wk12 PDF p.2 photo as assets/proto_physical1.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype View 01 (Physical Build):</strong> Laser-engraved birch housing with extended 3D-printed side trays.</div>
+          </div>
+
+          <!-- Prototype CAD Base View (From Wk12 Update PDF Page 1) -->
+          <div class="render-card physical-highlight" onclick="openLightbox(1)">
+            <img src="assets/proto_cad_base.png" alt="CAD Compartment Base and Lift-Off Cutting Board" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Prototype CAD • View 02</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">Save Wk12 PDF p.1 diagram as assets/proto_cad_base.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype View 02 (Internal Bay CAD):</strong> Three-compartment lower organizer beneath lift-off prep deck.</div>
+          </div>
+
+          <!-- Physical Prototype View 3 (Additional Angle Slot) -->
+          <div class="render-card physical-highlight" onclick="openLightbox(2)">
+            <img src="assets/proto_physical2.png" alt="Physical Prototype Open Tray and Top View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 03</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">Save extra prototype angle as assets/proto_physical2.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype View 03 (Top / Tray Extension):</strong> Dual-side tray extension and flush board fitment.</div>
+          </div>
+
+          <!-- Physical Prototype View 4 (Additional Angle Slot) -->
+          <div class="render-card physical-highlight" onclick="openLightbox(3)">
+            <img src="assets/proto_physical3.png" alt="Physical Prototype Detail and Usage View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 04</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">Save extra prototype angle as assets/proto_physical3.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype View 04 (Detail / In-Use Test):</strong> Side scrap tray detachment and countertop clearance test.</div>
+          </div>
+
           <!-- Render 1 -->
-          <div class="render-card" onclick="openLightbox(0)">
+          <div class="render-card" onclick="openLightbox(4)">
             <img src="assets/render1.png" alt="Complee Isometric Station Render" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 01 • Isometric View</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render1.png</small>
             </div>
-            <div class="render-caption"><strong>01. All-in-One Isometric View:</strong> Elevated prep deck with integrated storage bays.</div>
+            <div class="render-caption"><strong>CAD 01. All-in-One Isometric View:</strong> Elevated prep deck with integrated storage bays.</div>
           </div>
 
           <!-- Render 2 -->
-          <div class="render-card" onclick="openLightbox(1)">
+          <div class="render-card" onclick="openLightbox(5)">
             <img src="assets/render2.png" alt="Magnetic Waste Trays Detail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 02 • Magnetic Trays</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render2.png</small>
             </div>
-            <div class="render-caption"><strong>02. Magnetic Side Waste Trays:</strong> Snap-on scrap trays for zero-mess sweeping and dumping.</div>
+            <div class="render-caption"><strong>CAD 02. Magnetic Side Waste Trays:</strong> Snap-on scrap trays for zero-mess sweeping and dumping.</div>
           </div>
 
           <!-- Render 3 -->
-          <div class="render-card" onclick="openLightbox(2)">
+          <div class="render-card" onclick="openLightbox(6)">
             <img src="assets/render3.png" alt="Modular Food Containers & Bins" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 03 • Modular Containers</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render3.png</small>
             </div>
-            <div class="render-caption"><strong>03. Modular Prep Containers:</strong> All-in-one microwave, oven, and storage-safe bins.</div>
+            <div class="render-caption"><strong>CAD 03. Modular Prep Containers:</strong> All-in-one microwave, oven, and storage-safe bins.</div>
           </div>
 
           <!-- Render 4 -->
-          <div class="render-card" onclick="openLightbox(3)">
+          <div class="render-card" onclick="openLightbox(7)">
             <img src="assets/render4.png" alt="Hero Station & Integrated Knife Holder" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 04 • Flagship View</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render4.png</small>
             </div>
-            <div class="render-caption"><strong>04. Flagship Station Overview:</strong> Complete elevated assembly with knife slot and trays.</div>
+            <div class="render-caption"><strong>CAD 04. Flagship Station Overview:</strong> Complete elevated assembly with knife slot and trays.</div>
           </div>
 
           <!-- Render 5 -->
-          <div class="render-card" onclick="openLightbox(4)">
+          <div class="render-card" onclick="openLightbox(8)">
             <img src="assets/render5.png" alt="Exploded Assembly View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 05 • Exploded View</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render5.png</small>
             </div>
-            <div class="render-caption"><strong>05. Exploded Component Architecture:</strong> Detachable board and modular sub-assemblies.</div>
+            <div class="render-caption"><strong>CAD 05. Exploded Component Architecture:</strong> Detachable board and modular sub-assemblies.</div>
           </div>
 
           <!-- Render 6 -->
-          <div class="render-card" onclick="openLightbox(5)">
+          <div class="render-card" onclick="openLightbox(9)">
             <img src="assets/render6.png" alt="In-Context Countertop Render" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="render-placeholder" style="display: none;">
               <span>Render 06 • Kitchen Context</span>
               <small style="font-weight: 400; margin-top: 0.25rem;">Save as assets/render6.png</small>
             </div>
-            <div class="render-caption"><strong>06. Countertop Environment Fit:</strong> Elevated footprint in a shared apartment kitchen.</div>
+            <div class="render-caption"><strong>CAD 06. Countertop Environment Fit:</strong> Elevated footprint in a shared apartment kitchen.</div>
           </div>
 
           <!-- Early Concept Sketch 1 -->
-          <div class="render-card" onclick="openLightbox(6)">
+          <div class="render-card" onclick="openLightbox(10)">
             <img src="assets/Complee Sketch.png" alt="Complee Initial System Vision Schematic">
             <div class="render-caption"><strong>Sketch 01. Initial Vision Schematic:</strong> Countertop prep station enhancement &amp; material callouts.</div>
           </div>
 
           <!-- Early Concept Sketch 2 -->
-          <div class="render-card" onclick="openLightbox(7)">
+          <div class="render-card" onclick="openLightbox(11)">
             <img src="assets/Sketch2.png" alt="Top & Side Orthographic Dimensions">
             <div class="render-caption"><strong>Sketch 02. Orthographic Dimensions:</strong> Top &amp; side magnetic edge-attachment clearance.</div>
           </div>
 
           <!-- Early Concept Sketch 3 -->
-          <div class="render-card" onclick="openLightbox(8)">
+          <div class="render-card" onclick="openLightbox(12)">
             <img src="assets/sketch3.jpg" alt="Sliding Countertop & Detachable Bin Sketch">
             <div class="render-caption"><strong>Sketch 03. Mechanism Detail:</strong> Sliding seam &amp; machine-washable detachable bin.</div>
           </div>
         </div>
       </div>
-
-      <!-- Key Prototyping Learnings & Iterations Box -->
-      <div class="bento-card">
-        <h3 style="margin-bottom: 0.8rem;">Key Findings & Design Iterations</h3>
-        <div class="scope-grid">
-          <div class="scope-card in">
-            <h4>What Worked Well</h4>
-            <ul>
-              <li>Magnetic side waste trays detach one-handed for instant trash dumping</li>
-              <li>Elevated deck keeps prep ingredients organized directly beneath the board</li>
-              <li>Portable board size fits standard apartment sinks for easy washing</li>
-            </ul>
-          </div>
-          <div class="scope-card" style="border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
-            <h4 style="color: var(--accent-blue);">Iterations Made</h4>
-            <ul>
-              <li>Strengthened magnetic alignment guides so trays seat flush without gaps</li>
-              <li>Standardized container bays to fit microwave/oven-safe prep Tupperware</li>
-              <li>Added non-slip base pads to eliminate wobble during heavy chopping</li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- 11: PROJECT PLAN (WEEKS 10–14) -->
+    <!-- 13: UPDATED PROJECT PLAN (WEEK 12 PROGRESS REPORT) -->
     <section class="apple-section" id="plan">
-      <span class="section-eyebrow">11 / Execution Roadmap (Weeks 10–14)</span>
+      <span class="section-eyebrow">13 / Updated Execution Roadmap (Wk12 Update)</span>
       <h2>Project Plan</h2>
 
-      <!-- Overview & Weekly Recurring Cadence -->
-      <div class="bento-card" style="margin-bottom: 1.5rem;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem;">
-          <div>
-            <h4 style="font-size: 0.82rem; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.4rem;">Master Plan Scope</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary);">
-              Covers all core deliverables, task breakdowns, milestones, and RACI assignments from <strong>Week 10 (Nov 2)</strong> through <strong>Week 14 Final Submissions (Nov 30 – Dec 4)</strong> under Project Manager <strong>Juan Rubio</strong>.
-            </p>
-          </div>
-          <div>
-            <h4 style="font-size: 0.82rem; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.4rem;">Weekly Web Page Updates (Mondays)</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary);">
-              Led by <strong>Juan</strong> every Monday (Nov 9, 16, 23, 30) to publish updated sketches, slide decks, member responsibilities, VPC alignment, and prototype iterations.
-            </p>
-          </div>
-          <div>
-            <h4 style="font-size: 0.82rem; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.4rem;">Weekly Progress Reports (Mondays)</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary);">
-              Tracked weekly against the baseline plan to document milestone completion, flag schedule deviations, execute risk mitigations, and log next steps.
-            </p>
-          </div>
+      <!-- Tasks in the Coming Week (From Wk12 Project Update PDF) -->
+      <div class="coming-week-banner">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h3>Tasks in the Coming Week (Nov 23 – Nov 30)</h3>
+          <span class="status-pill active">Week 12 → Week 13 Sprint</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">
+          Priority action items ahead of the November 30 final submission deadline:
+        </p>
+        <div class="coming-week-pills">
+          <span class="task-chip">1. Video Clip (Filming &amp; Editing)</span>
+          <span class="task-chip">2. Project Poster Layout &amp; Copy</span>
+          <span class="task-chip">3. Final Physical Prototyping</span>
+          <span class="task-chip">4. 3D Model Walkthrough Showcase</span>
+          <span class="task-chip">5. Finalizing the Webpage</span>
         </div>
       </div>
 
@@ -1779,27 +2366,27 @@
           <div>
             <span class="milestone-date">Milestone 1 • Nov 9</span>
             <h4 style="margin-top: 0.25rem;">Low-Fi &amp; Test Plan</h4>
-            <p style="margin-top: 0.35rem;">Rapid low-fi prototype built, concept test plan finalized, and Web Update #1 published.</p>
+            <p style="margin-top: 0.35rem;">Rapid low-fi prototype built (Nov 6), concept test plan finalized (Nov 4), and Web Update #1 published.</p>
           </div>
-          <span class="status-pill done" style="width: fit-content;">Completed</span>
-        </div>
-
-        <div class="milestone-card" style="border-color: rgba(0, 113, 227, 0.3);">
-          <div>
-            <span class="milestone-date">Milestone 2 • Nov 16</span>
-            <h4 style="margin-top: 0.25rem;">User Testing &amp; Competitor Study</h4>
-            <p style="margin-top: 0.35rem;">User testing observations synthesized, competitor benchmark submitted, and Web Update #2 live.</p>
-          </div>
-          <span class="status-pill active" style="width: fit-content;">Current Gate</span>
+          <span class="status-pill done" style="width: fit-content;">Completed (100%)</span>
         </div>
 
         <div class="milestone-card">
           <div>
-            <span class="milestone-date">Milestone 3 • Nov 23</span>
-            <h4 style="margin-top: 0.25rem;">Hi-Fi Core &amp; Media Drafts</h4>
-            <p style="margin-top: 0.35rem;">High-fidelity prototype core interactions built, video footage captured, and Web Update #3 posted.</p>
+            <span class="milestone-date">Milestone 2 • Nov 16</span>
+            <h4 style="margin-top: 0.25rem;">User Testing &amp; Competitor Study</h4>
+            <p style="margin-top: 0.35rem;">In-class concept testing (Nov 10), Competitor Study report (Nov 14), and Web Update #2 completed.</p>
           </div>
-          <span class="status-pill upcoming" style="width: fit-content;">Upcoming</span>
+          <span class="status-pill done" style="width: fit-content;">Completed (100%)</span>
+        </div>
+
+        <div class="milestone-card" style="border-color: rgba(0, 113, 227, 0.35);">
+          <div>
+            <span class="milestone-date">Milestone 3 • Nov 23 (Current)</span>
+            <h4 style="margin-top: 0.25rem;">Physical Prototype &amp; Business Fit</h4>
+            <p style="margin-top: 0.35rem;">Birch &amp; 3D-printed prototype built, Business Model &amp; Ecosystem Map published in Web Update #3.</p>
+          </div>
+          <span class="status-pill active" style="width: fit-content;">Active Gate</span>
         </div>
 
         <div class="milestone-card">
@@ -1812,120 +2399,223 @@
         </div>
       </div>
 
-      <!-- Work Breakdown Structure (WBS) -->
-      <h3 style="margin-bottom: 1rem;">Deliverable Work Breakdown Structure (WBS)</h3>
-      <div class="wbs-grid">
-        <!-- WBS 1 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>1. Rapid &amp; Low-Fi Prototype(s)</h4>
-            <span class="status-pill done">Completed</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: Dylan Pearson</span>
-            <span class="due-pill">Due: Nov 9 (Demo Nov 10)</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>1.1</strong> Review Week 9 presentation feedback &amp; low-fi specs.</li>
-            <li><strong>1.2</strong> Sketch interactive paper/wireframe layouts &amp; user flows.</li>
-            <li><strong>1.3</strong> Construct physical cardboard/low-fi prototype mockup.</li>
-            <li><strong>1.4</strong> Run internal team walk-through for concept test readiness.</li>
-            <li><strong>1.5</strong> Present low-fi prototype in class for teaching team critique.</li>
-          </ul>
-        </div>
-
-        <!-- WBS 2 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>2. Concept Testing &amp; Competitor Study</h4>
-            <span class="status-pill active">Active</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: Lars Antoniak</span>
-            <span class="due-pill">Due: Nov 16</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>2.1</strong> Finalize Concept Test Plan script &amp; observer/facilitator roles.</li>
-            <li><strong>2.2</strong> Conduct user testing sessions with the rapid low-fi prototype.</li>
-            <li><strong>2.3</strong> Synthesize test observations, feedback &amp; friction points.</li>
-            <li><strong>2.4</strong> Benchmark direct &amp; indirect kitchen competitors and UX gaps.</li>
-            <li><strong>2.5</strong> Compile and submit the Week 11 Competitor Study report.</li>
-          </ul>
-        </div>
-
-        <!-- WBS 3 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>3. Final High-Fidelity Prototype</h4>
-            <span class="status-pill active">In Progress</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: Dylan Pearson</span>
-            <span class="due-pill">Due: Nov 30</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>3.1</strong> Translate user test insights into high-fidelity build specs.</li>
-            <li><strong>3.2</strong> Fabricate high-fidelity physical model &amp; modular components.</li>
-            <li><strong>3.3</strong> Execute mid-fi/hi-fi refinement pass based on GSI feedback.</li>
-            <li><strong>3.4</strong> Complete final finish, assembly tolerances &amp; edge-case testing.</li>
-          </ul>
-        </div>
-
-        <!-- WBS 4 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>4. 3-Minute Video Deliverable</h4>
-            <span class="status-pill upcoming">Scheduled</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: James Phi</span>
-            <span class="due-pill">Due: Nov 30</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>4.1</strong> Write 3-minute script covering problem, testing &amp; solution.</li>
-            <li><strong>4.2</strong> Build shot list &amp; storyboards (hero shots &amp; user tests).</li>
-            <li><strong>4.3</strong> Record voiceover narration and capture product/test footage.</li>
-            <li><strong>4.4</strong> Edit timeline in DaVinci Resolve / Premiere with titles.</li>
-            <li><strong>4.5</strong> Gather team review and render final 1080p video deliverable.</li>
-          </ul>
-        </div>
-
-        <!-- WBS 5 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>5. Project Poster</h4>
-            <span class="status-pill upcoming">Scheduled</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: Tala Alshalfan</span>
-            <span class="due-pill">Due: Nov 30</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>5.1</strong> Outline poster layout (Problem, Insights, Iteration, Impact).</li>
-            <li><strong>5.2</strong> Gather high-res CAD renders, diagrams &amp; before/after sketches.</li>
-            <li><strong>5.3</strong> Draft concise poster copy and clean typographic hierarchy.</li>
-            <li><strong>5.4</strong> Design poster in Figma/Illustrator to showcase dimensions.</li>
-            <li><strong>5.5</strong> Proofread and export high-resolution print-ready PDF.</li>
-          </ul>
-        </div>
-
-        <!-- WBS 6 -->
-        <div class="wbs-card">
-          <div class="wbs-header">
-            <h4>6. Final Project Presentation</h4>
-            <span class="status-pill upcoming">Scheduled</span>
-          </div>
-          <div class="wbs-meta">
-            <span class="owner-pill">Owner: Lars Antoniak &amp; Team</span>
-            <span class="due-pill">Due: Nov 30 / Class Pitch</span>
-          </div>
-          <ul class="wbs-list">
-            <li><strong>6.1</strong> Structure final slide deck arc aligned with course rubric.</li>
-            <li><strong>6.2</strong> Design visual slides highlighting hi-fi prototype &amp; video clips.</li>
-            <li><strong>6.3</strong> Draft speaker notes and divide speaking roles across team.</li>
-            <li><strong>6.4</strong> Rehearse presentation timing and Q&amp;A responses together.</li>
-          </ul>
-        </div>
+      <!-- Updated Master Schedule Table with Actual Start Date, Actual End Date & % Completion -->
+      <div class="bento-card table-responsive" style="padding: 1.2rem; margin-bottom: 1.5rem;">
+        <h3 style="margin-bottom: 0.3rem;">Updated Project Schedule (Actual Dates &amp; % Completion)</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+          Week 12 baseline tracking with actual start/end dates and current completion percentages across all work packages.
+        </p>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Work Package / Deliverable</th>
+              <th>Due Date</th>
+              <th>Actual Start</th>
+              <th>Actual End</th>
+              <th>% Complete</th>
+              <th>Lead</th>
+              <th>Support</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Project Review Report &amp; Test Plan</strong></td>
+              <td>Nov 9</td>
+              <td>Nov 4</td>
+              <td>Nov 4</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Lars Antoniak</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rapid &amp; Low-Fi Prototype</strong></td>
+              <td>Nov 9</td>
+              <td>Nov 4</td>
+              <td>Nov 6</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Dylan Pearson</td>
+              <td>James</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Web Page Update #1 &amp; Progress Report #1</strong></td>
+              <td>Nov 9</td>
+              <td>Nov 8</td>
+              <td>Nov 9</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Juan Rubio</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>In-Class Concept Testing &amp; Team Discussion</strong></td>
+              <td>Nov 10</td>
+              <td>Nov 10</td>
+              <td>Nov 10</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Team</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Competitor Study Report</strong></td>
+              <td>Nov 16</td>
+              <td>Nov 14</td>
+              <td>Nov 14</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Lars Antoniak</td>
+              <td>Dylan</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Web Page Update #2 &amp; Progress Report #2</strong></td>
+              <td>Nov 16</td>
+              <td>Nov 15</td>
+              <td>Nov 16</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Juan Rubio</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Prototype Development &amp; Physical Testing</strong></td>
+              <td>Nov 23</td>
+              <td>Nov 17</td>
+              <td>Nov 23</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Dylan Pearson</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Web Page Update #3 &amp; Progress Report #3</strong></td>
+              <td>Nov 23</td>
+              <td>Nov 22</td>
+              <td>Nov 23</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill done" style="width: 100%;"></div></div>
+                  <span class="progress-label">100%</span>
+                </div>
+              </td>
+              <td>Juan Rubio</td>
+              <td>Team</td>
+              <td><span class="status-pill done">Completed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Final Prototype Completion &amp; Finish</strong></td>
+              <td>Nov 30</td>
+              <td>Nov 18</td>
+              <td>In Progress</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  <span class="progress-label">70%</span>
+                </div>
+              </td>
+              <td>Dylan Pearson</td>
+              <td>Team</td>
+              <td><span class="status-pill active">In Progress</span></td>
+            </tr>
+            <tr>
+              <td><strong>3-Minute Video Final Render</strong></td>
+              <td>Nov 30</td>
+              <td>Nov 21</td>
+              <td>In Progress</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 35%;"></div></div>
+                  <span class="progress-label">35%</span>
+                </div>
+              </td>
+              <td>James Phi</td>
+              <td>Dylan</td>
+              <td><span class="status-pill active">In Progress</span></td>
+            </tr>
+            <tr>
+              <td><strong>Project Poster Final File</strong></td>
+              <td>Nov 30</td>
+              <td>Scheduled</td>
+              <td>—</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+                  <span class="progress-label">15%</span>
+                </div>
+              </td>
+              <td>Tala Alshalfan</td>
+              <td>Team</td>
+              <td><span class="status-pill upcoming">Scheduled</span></td>
+            </tr>
+            <tr>
+              <td><strong>Final Presentation Deck</strong></td>
+              <td>Nov 30</td>
+              <td>Scheduled</td>
+              <td>—</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 20%;"></div></div>
+                  <span class="progress-label">20%</span>
+                </div>
+              </td>
+              <td>Tala &amp; Lars</td>
+              <td>Team</td>
+              <td><span class="status-pill upcoming">Scheduled</span></td>
+            </tr>
+            <tr>
+              <td><strong>Web Page Update #4 &amp; Final Progress Report</strong></td>
+              <td>Nov 30</td>
+              <td>Scheduled</td>
+              <td>—</td>
+              <td>
+                <div class="progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 10%;"></div></div>
+                  <span class="progress-label">10%</span>
+                </div>
+              </td>
+              <td>Juan Rubio</td>
+              <td>Team</td>
+              <td><span class="status-pill upcoming">Scheduled</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- Visual Gantt Chart (Weeks 10–14) -->
@@ -1958,7 +2648,7 @@
               <td>Lars &amp; Team</td>
               <td></td>
               <td><div class="gantt-bar done"></div></td>
-              <td><div class="gantt-bar"></div></td>
+              <td></td>
               <td></td>
               <td></td>
             </tr>
@@ -1967,7 +2657,7 @@
               <td>Lars</td>
               <td></td>
               <td><div class="gantt-bar done"></div></td>
-              <td><div class="gantt-bar"></div></td>
+              <td></td>
               <td></td>
               <td></td>
             </tr>
@@ -1976,8 +2666,8 @@
               <td>Dylan &amp; Team</td>
               <td></td>
               <td></td>
+              <td><div class="gantt-bar done"></div></td>
               <td><div class="gantt-bar"></div></td>
-              <td><div class="gantt-bar upcoming"></div></td>
               <td><div class="gantt-bar upcoming"></div></td>
             </tr>
             <tr>
@@ -1985,8 +2675,8 @@
               <td>James</td>
               <td></td>
               <td></td>
-              <td></td>
-              <td><div class="gantt-bar upcoming"></div></td>
+              <td><div class="gantt-bar done"></div></td>
+              <td><div class="gantt-bar"></div></td>
               <td><div class="gantt-bar upcoming"></div></td>
             </tr>
             <tr>
@@ -1995,16 +2685,16 @@
               <td></td>
               <td></td>
               <td></td>
-              <td><div class="gantt-bar upcoming"></div></td>
+              <td><div class="gantt-bar"></div></td>
               <td><div class="gantt-bar upcoming"></div></td>
             </tr>
             <tr>
               <td><strong>Final Presentation Deck</strong></td>
-              <td>Lars &amp; Team</td>
+              <td>Tala &amp; Lars</td>
               <td></td>
               <td></td>
               <td></td>
-              <td><div class="gantt-bar upcoming"></div></td>
+              <td><div class="gantt-bar"></div></td>
               <td><div class="gantt-bar upcoming"></div></td>
             </tr>
             <tr>
@@ -2012,92 +2702,141 @@
               <td>Juan</td>
               <td><div class="gantt-bar done"></div></td>
               <td><div class="gantt-bar done"></div></td>
+              <td><div class="gantt-bar done"></div></td>
               <td><div class="gantt-bar"></div></td>
-              <td><div class="gantt-bar upcoming"></div></td>
               <td><div class="gantt-bar upcoming"></div></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- Master RACI & Deliverable Schedule Table -->
-      <div class="bento-card table-responsive" style="padding: 1.2rem;">
-        <h3 style="margin-bottom: 0.8rem;">Master Schedule &amp; RACI Responsibility Matrix</h3>
-        <table class="plan-table">
-          <thead>
-            <tr>
-              <th>Work Package / Deliverable</th>
-              <th>Due Date</th>
-              <th>Lead</th>
-              <th>Support</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Rapid &amp; Low-Fi Prototype + Review Report</strong></td>
-              <td>Nov 9 (Demo Nov 10)</td>
-              <td>Dylan Pearson</td>
-              <td>James &amp; Team</td>
-              <td><span class="status-pill done">Completed</span></td>
-            </tr>
-            <tr>
-              <td><strong>Web Page Update #1 &amp; Progress Report #1</strong></td>
-              <td>Nov 9</td>
-              <td>Juan Rubio</td>
-              <td>All Members</td>
-              <td><span class="status-pill done">Completed</span></td>
-            </tr>
-            <tr>
-              <td><strong>Competitor Study Report &amp; Concept Test Synthesis</strong></td>
-              <td>Nov 16</td>
-              <td>Lars Antoniak</td>
-              <td>All Members</td>
-              <td><span class="status-pill active">Due Today</span></td>
-            </tr>
-            <tr>
-              <td><strong>Web Page Update #2 &amp; Progress Report #2</strong></td>
-              <td>Nov 16</td>
-              <td>Juan Rubio</td>
-              <td>All Members</td>
-              <td><span class="status-pill active">Due Today</span></td>
-            </tr>
-            <tr>
-              <td><strong>Final Prototype Core Build &amp; Web Update #3</strong></td>
-              <td>Nov 23</td>
-              <td>Dylan &amp; Juan</td>
-              <td>All Members</td>
-              <td><span class="status-pill upcoming">Scheduled</span></td>
-            </tr>
-            <tr>
-              <td><strong>Final Prototype, 3-Min Video, Poster &amp; Deck</strong></td>
-              <td>Nov 30</td>
-              <td>Dylan, James, Tala &amp; Lars</td>
-              <td>All Members</td>
-              <td><span class="status-pill upcoming">Scheduled</span></td>
-            </tr>
-            <tr>
-              <td><strong>Web Page Update #4 &amp; Final Progress Report</strong></td>
-              <td>Nov 30</td>
-              <td>Juan Rubio</td>
-              <td>All Members</td>
-              <td><span class="status-pill upcoming">Scheduled</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Work Breakdown Structure (WBS) -->
+      <h3 style="margin-bottom: 1rem;">Deliverable Work Breakdown Structure (WBS)</h3>
+      <div class="wbs-grid">
+        <!-- WBS 1 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>1. Rapid &amp; Low-Fi Prototype(s)</h4>
+            <span class="status-pill done">Completed</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: Dylan Pearson</span>
+            <span class="due-pill">Actual: Nov 4 – Nov 6</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>1.1</strong> Review Week 9 presentation feedback &amp; low-fi specs.</li>
+            <li><strong>1.2</strong> Sketch interactive paper/wireframe layouts &amp; user flows.</li>
+            <li><strong>1.3</strong> Construct physical cardboard/low-fi prototype mockup.</li>
+            <li><strong>1.4</strong> Run internal team walk-through for concept test readiness.</li>
+            <li><strong>1.5</strong> Present low-fi prototype in class for teaching team critique.</li>
+          </ul>
+        </div>
+
+        <!-- WBS 2 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>2. Concept Testing &amp; Competitor Study</h4>
+            <span class="status-pill done">Completed</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: Lars Antoniak</span>
+            <span class="due-pill">Actual: Nov 10 – Nov 14</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>2.1</strong> Finalize Concept Test Plan script &amp; observer/facilitator roles.</li>
+            <li><strong>2.2</strong> Conduct user testing sessions with the rapid low-fi prototype.</li>
+            <li><strong>2.3</strong> Synthesize test observations, feedback &amp; friction points.</li>
+            <li><strong>2.4</strong> Benchmark direct &amp; indirect kitchen competitors and UX gaps.</li>
+            <li><strong>2.5</strong> Compile and submit the Week 11 Competitor Study report.</li>
+          </ul>
+        </div>
+
+        <!-- WBS 3 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>3. Final High-Fidelity Prototype</h4>
+            <span class="status-pill active">70% Complete</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: Dylan Pearson</span>
+            <span class="due-pill">Due: Nov 30</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>3.1</strong> Translate user test insights into high-fidelity build specs.</li>
+            <li><strong>3.2</strong> Fabricate laser-cut birch base &amp; 3D-printed modular trays.</li>
+            <li><strong>3.3</strong> Execute mid-fi/hi-fi refinement pass from GSI &amp; showcase feedback.</li>
+            <li><strong>3.4</strong> Complete waterproof finish, tolerances &amp; edge-case testing.</li>
+          </ul>
+        </div>
+
+        <!-- WBS 4 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>4. 3-Minute Video Deliverable</h4>
+            <span class="status-pill active">35% Complete</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: James Phi</span>
+            <span class="due-pill">Due: Nov 30</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>4.1</strong> Write 3-minute script covering problem, testing &amp; solution.</li>
+            <li><strong>4.2</strong> Build shot list &amp; storyboards (hero shots &amp; user tests).</li>
+            <li><strong>4.3</strong> Record voiceover narration and capture product/test footage.</li>
+            <li><strong>4.4</strong> Edit timeline in DaVinci Resolve / Premiere with titles.</li>
+            <li><strong>4.5</strong> Gather team review and render final 1080p video deliverable.</li>
+          </ul>
+        </div>
+
+        <!-- WBS 5 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>5. Project Poster</h4>
+            <span class="status-pill upcoming">15% Complete</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: Tala Alshalfan</span>
+            <span class="due-pill">Due: Nov 30</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>5.1</strong> Outline poster layout (Problem, Insights, Iteration, Impact).</li>
+            <li><strong>5.2</strong> Gather high-res CAD renders, prototype photos &amp; sketches.</li>
+            <li><strong>5.3</strong> Draft concise poster copy and clean typographic hierarchy.</li>
+            <li><strong>5.4</strong> Design poster in Figma/Illustrator to showcase dimensions.</li>
+            <li><strong>5.5</strong> Proofread and export high-resolution print-ready PDF.</li>
+          </ul>
+        </div>
+
+        <!-- WBS 6 -->
+        <div class="wbs-card">
+          <div class="wbs-header">
+            <h4>6. Final Project Presentation</h4>
+            <span class="status-pill upcoming">20% Complete</span>
+          </div>
+          <div class="wbs-meta">
+            <span class="owner-pill">Owner: Tala &amp; Lars</span>
+            <span class="due-pill">Due: Nov 30 / Class Pitch</span>
+          </div>
+          <ul class="wbs-list">
+            <li><strong>6.1</strong> Structure final slide deck arc aligned with course rubric.</li>
+            <li><strong>6.2</strong> Design visual slides highlighting hi-fi prototype &amp; video clips.</li>
+            <li><strong>6.3</strong> Draft speaker notes and divide speaking roles across team.</li>
+            <li><strong>6.4</strong> Rehearse presentation timing and Q&amp;A responses together.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <p>&copy; 2026 Complee Project Team | Course Web Page Assignment & Update</p>
+    <p>&copy; 2026 Complee Project Team | DES INV 15 Week 12 Web Page Update</p>
   </footer>
 
-  <!-- Fullscreen Lightbox Modal for CAD Renders -->
+  <!-- Fullscreen Lightbox Modal for Renders & Prototype Photos -->
   <div class="lightbox-overlay" id="renderLightbox" onclick="if(event.target === this) closeLightbox()">
     <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="Expanded Render">
+      <img id="lightboxImg" src="" alt="Expanded Prototype or Render">
       <div class="lightbox-caption" id="lightboxCaption"></div>
       <div class="lightbox-controls">
         <button class="lb-btn" onclick="stepLightbox(-1)">← Prev</button>
