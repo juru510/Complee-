@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototyping Process — Complee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Complee <span class="brand-tag">Final</span></a>
+      <ul class="page-nav">
+        <li><a href="index.html">Overview &amp; Video</a></li>
+        <li><a href="research.html">Problem &amp; User</a></li>
+        <li><a href="strategy.html">Business &amp; Market</a></li>
+        <li><a href="prototyping.html" class="active">Prototyping</a></li>
+        <li><a href="plan.html">Project Plan</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="subpage-bar">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Prototyping Process</div>
+    <div class="anchor-pills">
+      <a href="#stages" class="anchor-pill">4 Build Stages</a>
+      <a href="#feedback" class="anchor-pill">Testing &amp; Feedback</a>
+      <a href="#gallery" class="anchor-pill">Physical &amp; CAD Gallery</a>
+    </div>
+  </div>
+
+  <section class="hero compact">
+    <span class="hero-eyebrow">Engineering, Fabrication &amp; Iteration</span>
+    <h1>Prototyping Process</h1>
+    <p class="hero-subtitle">
+      From early orthographic sketches and cardboard mockups to a laser-cut birch and 3D-printed functional countertop prep station.
+    </p>
+  </section>
+
+  <main>
+
+    <!-- 01: 4-STAGE ITERATIVE PROCESS -->
+    <section class="apple-section" id="stages">
+      <span class="section-eyebrow">01 / Iterative Methodology</span>
+      <h2>Four Stages of Hardware Development</h2>
+
+      <div class="proto-steps-grid">
+        <div class="proto-step-card">
+          <span class="proto-step-num">STAGE 01 • NOV 4–6</span>
+          <h4>Dimensional &amp; Low-Fi Mockup</h4>
+          <p>Validated elevated countertop footprint, knife slot ergonomics, and side tray reach angles using orthographic sketches and physical cardboard mockups.</p>
+        </div>
+
+        <div class="proto-step-card">
+          <span class="proto-step-num">STAGE 02 • NOV 10–16</span>
+          <h4>Parametric 3D CAD &amp; Renders</h4>
+          <p>Modeled the elevated station, three-compartment lower organizer bays, magnetic/sliding side waste trays, and integrated knife slot in 3D CAD.</p>
+        </div>
+
+        <div class="proto-step-card">
+          <span class="proto-step-num">STAGE 03 • NOV 17–23</span>
+          <h4>Makerspace Physical Build</h4>
+          <p>Laser-cut birch plywood outer housing engraved with <em>COMPLEE</em>, lift-off wooden prep deck, and 3D-printed modular grey side trays.</p>
+        </div>
+
+        <div class="proto-step-card">
+          <span class="proto-step-num">STAGE 04 • NOV 24–30</span>
+          <h4>Refinement &amp; Final Finish</h4>
+          <p>Tightened tray rail tolerances, added food-safe waterproof sealing on prep surfaces, and validated full prep-to-sink cleanup speed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: FEEDBACK & DESIGN ITERATIONS -->
+    <section class="apple-section" id="feedback">
+      <span class="section-eyebrow">02 / User Testing &amp; Showcase Critique</span>
+      <h2>Feedback &amp; Corresponding Improvements</h2>
+
+      <div class="bento-card">
+        <div class="scope-grid">
+          <div class="scope-card" style="border-left: 3px solid var(--accent-blue); padding-left: 1rem;">
+            <h4 style="color: var(--accent-blue);">Discussion &amp; Concept Testing Feedback</h4>
+            <ul>
+              <li><strong>Feedback (In-Class Critique):</strong> Teaching team and testers noted that loose side bins could shift during vigorous chopping and emphasized ensuring the cutting deck detaches easily for sink washing without wetting the lower wood housing.</li>
+              <li><strong>Design Iteration:</strong> Engineered recessed side channels and alignment guides into the laser-cut birch base so the 3D-printed trays lock flush while cutting, and designed the top board as a removable lift-off lid.</li>
+            </ul>
+          </div>
+          <div class="scope-card in">
+            <h4>Showcase &amp; Final Prototype Validation</h4>
+            <ul>
+              <li><strong>What Validated Well:</strong> Laser-engraved birch housing delivers a clean, countertop-worthy aesthetic; side trays slide out smoothly on both ends for bilateral scrap sweeping and ingredient staging.</li>
+              <li><strong>Final Build Polish:</strong> Applied food-safe mineral oil/beeswax finish to wood surfaces, verified zero wobble on apartment counters, and standardized container bay fitment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: FULLSCREEN LIGHTBOX GALLERY -->
+    <section class="apple-section" id="gallery">
+      <span class="section-eyebrow">03 / Visual Documentation</span>
+      <h2>Physical Prototype, 3D CAD Renders &amp; Sketches</h2>
+
+      <div class="render-gallery-box">
+        <div class="render-gallery-header">
+          <div>
+            <h3>Complete Hardware Evolution Gallery</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.2rem;">
+              Includes physical laser-cut &amp; 3D-printed prototype builds, internal compartment CAD views, multi-angle renders, and initial concept sketches.
+            </p>
+          </div>
+          <span class="render-hint">Click any image to inspect fullscreen</span>
+        </div>
+
+        <div class="render-grid" id="renderGrid">
+          <!-- Physical Prototype View 1 -->
+          <div class="render-card physical-highlight" onclick="openLightbox(0)">
+            <img src="assets/proto_physical1.png" alt="Physical Complee Birch and 3D-Printed Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 01</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">assets/proto_physical1.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype 01 (Physical Build):</strong> Laser-engraved birch housing with extended 3D-printed side trays.</div>
+          </div>
+
+          <!-- Prototype CAD Base View -->
+          <div class="render-card physical-highlight" onclick="openLightbox(1)">
+            <img src="assets/proto_cad_base.png" alt="CAD Compartment Base and Lift-Off Cutting Board" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Prototype CAD • View 02</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">assets/proto_cad_base.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype 02 (Internal Bay CAD):</strong> Three-compartment lower organizer beneath lift-off prep deck.</div>
+          </div>
+
+          <!-- Physical Prototype View 2 -->
+          <div class="render-card physical-highlight" onclick="openLightbox(2)">
+            <img src="assets/proto_physical2.png" alt="Physical Prototype Open Tray and Top View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 03</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">assets/proto_physical2.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype 03 (Top / Tray Extension):</strong> Dual-side tray extension and flush cutting board fitment.</div>
+          </div>
+
+          <!-- Physical Prototype View 3 -->
+          <div class="render-card physical-highlight" onclick="openLightbox(3)">
+            <img src="assets/proto_physical3.png" alt="Physical Prototype Detail and Usage View" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="render-placeholder" style="display: none;">
+              <span>Physical Prototype • View 04</span>
+              <small style="font-weight: 400; margin-top: 0.25rem;">assets/proto_physical3.png</small>
+            </div>
+            <div class="render-caption"><strong>Prototype 04 (In-Use Prep Test):</strong> Side scrap tray detachment and countertop clearance test.</div>
+          </div>
+
+          <!-- CAD Renders 1-6 -->
+          <div class="render-card" onclick="openLightbox(4)">
+            <img src="assets/render1.png" alt="Complee Isometric Station Render">
+            <div class="render-caption"><strong>CAD 01. Isometric Station View:</strong> Elevated prep deck with integrated storage bays.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(5)">
+            <img src="assets/render2.png" alt="Magnetic Waste Trays Detail">
+            <div class="render-caption"><strong>CAD 02. Side Waste Trays:</strong> Snap-on scrap trays for zero-mess sweeping and dumping.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(6)">
+            <img src="assets/render3.png" alt="Modular Food Containers & Bins">
+            <div class="render-caption"><strong>CAD 03. Modular Prep Containers:</strong> All-in-one microwave, oven, and storage-safe bins.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(7)">
+            <img src="assets/render4.png" alt="Hero Station & Integrated Knife Holder">
+            <div class="render-caption"><strong>CAD 04. Flagship Station Overview:</strong> Complete elevated assembly with knife slot and trays.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(8)">
+            <img src="assets/render5.png" alt="Exploded Assembly View">
+            <div class="render-caption"><strong>CAD 05. Exploded Architecture:</strong> Detachable board and modular sub-assemblies.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(9)">
+            <img src="assets/render6.png" alt="In-Context Countertop Render">
+            <div class="render-caption"><strong>CAD 06. Kitchen Context:</strong> Elevated footprint in a shared apartment kitchen.</div>
+          </div>
+
+          <!-- Sketches 1-3 -->
+          <div class="render-card" onclick="openLightbox(10)">
+            <img src="assets/Complee Sketch.png" alt="Complee Initial System Vision Schematic">
+            <div class="render-caption"><strong>Sketch 01. Initial Vision Schematic:</strong> Countertop prep station enhancement &amp; material callouts.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(11)">
+            <img src="assets/Sketch2.png" alt="Top & Side Orthographic Dimensions">
+            <div class="render-caption"><strong>Sketch 02. Orthographic Dimensions:</strong> Top &amp; side magnetic edge-attachment clearance.</div>
+          </div>
+
+          <div class="render-card" onclick="openLightbox(12)">
+            <img src="assets/sketch3.jpg" alt="Sliding Countertop & Detachable Bin Sketch">
+            <div class="render-caption"><strong>Sketch 03. Mechanism Detail:</strong> Sliding seam &amp; machine-washable detachable bin.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="page-next-footer">
+    <a href="strategy.html" class="anchor-pill">← Previous: Business &amp; Market</a>
+    <a href="plan.html" class="next-page-btn">Next: Updated Project Plan →</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Complee Project Team | DES INV 15 Final Web Page</p>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-overlay" id="renderLightbox" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Expanded Prototype or Render">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" onclick="stepLightbox(-1)">← Prev</button>
+        <button class="lb-btn" onclick="closeLightbox()">Close (Esc)</button>
+        <button class="lb-btn" onclick="stepLightbox(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
