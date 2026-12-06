@@ -3,20 +3,20 @@
    ========================================================================== */
 const hardwareSpecs = [
   {
-    img: 'assets/render2.png',
-    spec: 'Dual-End Magnetic / Sliding Trays • One-Motion Scrap Sweep & Trash Dump'
+    img: 'assets/CR6.jpg',
+    spec: 'Bilateral & Rear Slide-Out Trays • One-Motion Scrap Sweep & Zero-Mess Disposal'
   },
   {
-    img: 'assets/render3.png',
-    spec: '3 Modular Prep Containers • Fridge, Microwave & Oven-Safe Food-Grade Polymer'
+    img: 'assets/CR1.jpg',
+    spec: 'Multi-Bay Modular Compartments • Separate Chopped Ingredients & Scrap Zones'
   },
   {
-    img: 'assets/proto_cad_base.png',
-    spec: 'Detachable Prep Deck • Lifts Off Birch Base for Standard Apartment Sink Washing'
+    img: 'assets/CR8.jpg',
+    spec: '3-Tier Exploded Architecture • Lift-Off Cutting Deck Fits Standard Apartment Sinks'
   },
   {
-    img: 'assets/render4.png',
-    spec: 'Integrated Blade Slot • Keeps Chef Knives Secure & Countertops Clutter-Free'
+    img: 'assets/CR5.jpg',
+    spec: 'Integrated Side Blade Slot • Docks Chef’s Knives Flush & Keeps Counters Clear'
   }
 ];
 
