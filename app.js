@@ -3,19 +3,19 @@
    ========================================================================== */
 const hardwareSpecs = [
   {
-    img: 'assets/CR6.jpg',
+    img: 'assets/CR6.png',
     spec: 'Bilateral & Rear Slide-Out Trays • One-Motion Scrap Sweep & Zero-Mess Disposal'
   },
   {
-    img: 'assets/CR1.jpg',
+    img: 'assets/CR1.png',
     spec: 'Multi-Bay Modular Compartments • Separate Chopped Ingredients & Scrap Zones'
   },
   {
-    img: 'assets/CR8.jpg',
+    img: 'assets/CR8.png',
     spec: '3-Tier Exploded Architecture • Lift-Off Cutting Deck Fits Standard Apartment Sinks'
   },
   {
-    img: 'assets/CR5.jpg',
+    img: 'assets/CR5.png',
     spec: 'Integrated Side Blade Slot • Docks Chef’s Knives Flush & Keeps Counters Clear'
   }
 ];
